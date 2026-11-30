@@ -39,15 +39,23 @@ La aplicación fue desarrollada con **Kotlin** y **Jetpack Compose**, aplicando 
 
 ### 📸 Evidencias de la Aplicación Android
 
-| Icono de la App | Pantalla Principal | Dispensación Exitosa |
-| :---: | :---: | :---: |
-| <img src="https://github.com/JeanS30/SmartPet_Feed/blob/master/img/app/icono.png.jpeg?raw=true" width="250"> | <img src="https://github.com/JeanS30/SmartPet_Feed/blob/master/img/app/inicio.png.jpeg?raw=true" width="250"> | <img src="https://github.com/JeanS30/SmartPet_Feed/blob/master/img/app/exito.png.jpeg?raw=true" width="250"> |
-| *Icono personalizado* | *Nivel al 100% (Simulación)* | *Mensaje de éxito y nivel al 97%* |
+**Icono de la App:**  
+<img src="https://github.com/JeanS30/SmartPet_Feed/blob/master/img/app/icono.png.jpeg?raw=true" width="300">
 
-| Programación de Horarios | Confirmación de Borrado | Historial de Alimentación |
-| :---: | :---: | :---: |
-| <img src="https://github.com/JeanS30/SmartPet_Feed/blob/master/img/app/horarios.png.jpeg?raw=true" width="250"> | <img src="https://github.com/JeanS30/SmartPet_Feed/blob/master/img/app/dialogo_borrar.png.jpeg?raw=true" width="250"> | <img src="https://github.com/JeanS30/SmartPet_Feed/blob/master/img/app/historial.png.jpeg?raw=true" width="250"> |
-| *Lista de horarios guardados* | *Validación antes de eliminar* | *Diferencia entre MANUAL y PROGRAMADA* |
+**Pantalla Principal (Simulación al 100%):**  
+<img src="https://github.com/JeanS30/SmartPet_Feed/blob/master/img/app/inicio.png.jpeg?raw=true" width="300">
+
+**Dispensación Exitosa (Nivel al 97%):**  
+<img src="https://github.com/JeanS30/SmartPet_Feed/blob/master/img/app/exito.png.jpeg?raw=true" width="300">
+
+**Programación de Horarios:**  
+<img src="https://github.com/JeanS30/SmartPet_Feed/blob/master/img/app/horarios.png.jpeg?raw=true" width="300">
+
+**Confirmación de Borrado:**  
+<img src="https://github.com/JeanS30/SmartPet_Feed/blob/master/img/app/dialogo_borrar.png.jpeg?raw=true" width="300">
+
+**Historial de Alimentación (Manual vs Programada):**  
+<img src="https://github.com/JeanS30/SmartPet_Feed/blob/master/img/app/historial.png.jpeg?raw=true" width="300">
 
 ---
 
@@ -69,19 +77,20 @@ La app y el Arduino comparten el mismo "idioma" (protocolo serial). Los comandos
 
 ### 📸 Evidencias del Circuito y Pruebas
 
-A continuación se presentan las capturas de pantalla de las pruebas realizadas en el simulador Tinkercad, demostrando la comunicación serial y el correcto funcionamiento del protocolo.
+**Prueba Exitosa (FEED):**  
+<img src="https://github.com/JeanS30/SmartPet_Feed/blob/master/img/arduino/tinkercad_feed.png.png?raw=true" width="400">
 
-| Prueba Exitosa (FEED) | Flujo Completo (Llegando a vacío) |
-| :---: | :---: |
-| <img src="https://github.com/JeanS30/SmartPet_Feed/blob/master/img/arduino/tinkercad_feed.png?raw=true" width="400"> | <img src="https://github.com/JeanS30/SmartPet_Feed/blob/master/img/arduino/tinkercad_pruebas.png?raw=true" width="400"> |
-| *Se envía FEED:30 y responde OK:30,nivel=97* | *Pruebas sucesivas hasta llegar a ERR:VACIO* |
+**Flujo Completo (Llegando a vacío):**  
+<img src="https://github.com/JeanS30/SmartPet_Feed/blob/master/img/arduino/tinkercad_pruebas.png.png?raw=true" width="400">
 
-**Diseño del Circuito y Componentes:**
+**Vista General del Circuito:**  
+<img src="https://github.com/JeanS30/SmartPet_Feed/blob/master/img/arduino/tinkercad_vista_general.png.png?raw=true" width="400">
 
-| Vista General del Circuito | Vista Esquemática | Lista de Componentes |
-| :---: | :---: | :---: |
-| <img src="https://github.com/JeanS30/SmartPet_Feed/blob/master/img/arduino/tinkercad_vista_general.png?raw=true" width="250"> | <img src="https://github.com/JeanS30/SmartPet_Feed/blob/master/img/arduino/tinkercad_esquema.png?raw=true" width="250"> | <img src="https://github.com/JeanS30/SmartPet_Feed/blob/master/img/arduino/tinkercad_componentes.png?raw=true" width="250"> |
-| *Conexiones del Arduino, servo, sensor y LEDs* | *Plano eléctrico del circuito* | *Materiales utilizados* |
+**Vista Esquemática:**  
+<img src="https://github.com/JeanS30/SmartPet_Feed/blob/master/img/arduino/tinkercad_esquema.png.png?raw=true" width="400">
+
+**Lista de Componentes:**  
+<img src="https://github.com/JeanS30/SmartPet_Feed/blob/master/img/arduino/tinkercad_componentes.png.png?raw=true" width="400">
 
 🔗 **Enlace al proyecto público en Tinkercad:** [Ver Circuito](https://www.tinkercad.com/things/2XJ93AFh1qv/editel?returnTo=%2Fdashboard&sharecode=V1ueI7SDPG1rWctThpu8e5228ur7zfO1sK5HwQkKO-4)
 

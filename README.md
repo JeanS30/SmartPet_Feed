@@ -41,12 +41,12 @@ La aplicación fue desarrollada con **Kotlin** y **Jetpack Compose**, aplicando 
 
 | Icono de la App | Pantalla Principal | Dispensación Exitosa |
 | :---: | :---: | :---: |
-| ![Icono](https://github.com/JeanS30/SmartPet_Feed/blob/maestro/icono.png?raw=true) | ![Inicio](https://github.com/JeanS30/SmartPet_Feed/blob/maestro/inicio.png?raw=true) | ![Exito](https://github.com/JeanS30/SmartPet_Feed/blob/maestro/exito.png?raw=true) |
+| <img src="https://github.com/JeanS30/SmartPet_Feed/blob/master/img/app/icono.png.jpeg?raw=true" width="250"> | <img src="https://github.com/JeanS30/SmartPet_Feed/blob/master/img/app/inicio.png.jpeg?raw=true" width="250"> | <img src="https://github.com/JeanS30/SmartPet_Feed/blob/master/img/app/exito.png.jpeg?raw=true" width="250"> |
 | *Icono personalizado* | *Nivel al 100% (Simulación)* | *Mensaje de éxito y nivel al 97%* |
 
 | Programación de Horarios | Confirmación de Borrado | Historial de Alimentación |
 | :---: | :---: | :---: |
-| ![Horarios](https://github.com/JeanS30/SmartPet_Feed/blob/maestro/horarios.png?raw=true) | ![Dialogo](https://github.com/JeanS30/SmartPet_Feed/blob/maestro/dialogo_borrar.png?raw=true) | ![Historial](https://github.com/JeanS30/SmartPet_Feed/blob/maestro/historial.png?raw=true) |
+| <img src="https://github.com/JeanS30/SmartPet_Feed/blob/master/img/app/horarios.png.jpeg?raw=true" width="250"> | <img src="https://github.com/JeanS30/SmartPet_Feed/blob/master/img/app/dialogo_borrar.png.jpeg?raw=true" width="250"> | <img src="https://github.com/JeanS30/SmartPet_Feed/blob/master/img/app/historial.png.jpeg?raw=true" width="250"> |
 | *Lista de horarios guardados* | *Validación antes de eliminar* | *Diferencia entre MANUAL y PROGRAMADA* |
 
 ---
@@ -67,16 +67,25 @@ La app y el Arduino comparten el mismo "idioma" (protocolo serial). Los comandos
 | `FEED:30` | `OK:30,nivel=97` | Dispensa 30g y actualiza el nivel |
 | `FEED:30` (con depósito vacío) | `ERR:VACIO` | Error: No hay comida suficiente |
 
-*(Todos los comandos y respuestas han sido validados en el Monitor Serie de Tinkercad).*
-
 ### 📸 Evidencias del Circuito y Pruebas
-*(Reemplaza las URLs de abajo con las capturas que subió Gabriel: `arduino_prueba_1.png`, `arduino_prueba_2.png`, `tinkercad_circuito.png`)*
 
-| Prueba Exitosa (FEED) | Prueba de Error (VACÍO) | Circuito Completo |
+A continuación se presentan las capturas de pantalla de las pruebas realizadas en el simulador Tinkercad, demostrando la comunicación serial y el correcto funcionamiento del protocolo.
+
+| Prueba Exitosa (FEED) | Flujo Completo (Llegando a vacío) |
+| :---: | :---: |
+| <img src="https://github.com/JeanS30/SmartPet_Feed/blob/master/img/arduino/tinkercad_feed.png?raw=true" width="400"> | <img src="https://github.com/JeanS30/SmartPet_Feed/blob/master/img/arduino/tinkercad_pruebas.png?raw=true" width="400"> |
+| *Se envía FEED:30 y responde OK:30,nivel=97* | *Pruebas sucesivas hasta llegar a ERR:VACIO* |
+
+**Diseño del Circuito y Componentes:**
+
+| Vista General del Circuito | Vista Esquemática | Lista de Componentes |
 | :---: | :---: | :---: |
-| ![Prueba 1](https://github.com/JeanS30/SmartPet_Feed/blob/maestro/arduino_prueba_1.png?raw=true) | ![Prueba 2](https://github.com/JeanS30/SmartPet_Feed/blob/maestro/arduino_prueba_2.png?raw=true) | ![Circuito](https://github.com/JeanS30/SmartPet_Feed/blob/maestro/tinkercad_circuito.png?raw=true) |
+| <img src="https://github.com/JeanS30/SmartPet_Feed/blob/master/img/arduino/tinkercad_vista_general.png?raw=true" width="250"> | <img src="https://github.com/JeanS30/SmartPet_Feed/blob/master/img/arduino/tinkercad_esquema.png?raw=true" width="250"> | <img src="https://github.com/JeanS30/SmartPet_Feed/blob/master/img/arduino/tinkercad_componentes.png?raw=true" width="250"> |
+| *Conexiones del Arduino, servo, sensor y LEDs* | *Plano eléctrico del circuito* | *Materiales utilizados* |
 
-🔗 **Enlace al proyecto público en Tinkercad:** [Ver Circuito](https://www.tinkercad.com/things/2XJ93AFh1qv)
+🔗 **Enlace al proyecto público en Tinkercad:** [Ver Circuito](https://www.tinkercad.com/things/2XJ93AFh1qv/editel?returnTo=%2Fdashboard&sharecode=V1ueI7SDPG1rWctThpu8e5228ur7zfO1sK5HwQkKO-4)
+
+*(Nota: El enlace de visualización pública está siendo actualizado por el equipo de hardware. Mientras tanto, las capturas de pantalla adjuntas demuestran el funcionamiento completo).*
 
 ---
 

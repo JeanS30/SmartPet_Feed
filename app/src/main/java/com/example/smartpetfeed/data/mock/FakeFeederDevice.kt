@@ -11,20 +11,14 @@ class FakeFeederDevice : FeederDevice {
     private val capacidadTotalGramos = 1000
 
     override suspend fun dispensar(gramos: Int): ResultadoDispensar {
-        delay(1500) // Simula latencia
+        delay(600) // ANTES ERA 1500, AHORA ES MÁS RÁPIDO
+
+        if (nivelDeposito <= 0) return ResultadoDispensar.Error("VACIO")
 
         val porcentajeRequerido = (gramos.toFloat() / capacidadTotalGramos) * 100
-        if (nivelDeposito <= 0) {
-            return ResultadoDispensar.Error("VACIO")
-        }
-        if (nivelDeposito < porcentajeRequerido) {
-            return ResultadoDispensar.Error("INSUFICIENTE")
-        }
+        if (nivelDeposito < porcentajeRequerido) return ResultadoDispensar.Error("INSUFICIENTE")
 
-        // 5% de probabilidad de fallo para probar manejo de errores
-        if (Random.nextInt(100) < 5) {
-            return ResultadoDispensar.Error("TIMEOUT_DEVICE")
-        }
+        if (Random.nextInt(100) < 5) return ResultadoDispensar.Error("TIMEOUT_DEVICE")
 
         nivelDeposito -= porcentajeRequerido.toInt()
         if (nivelDeposito < 0) nivelDeposito = 0
@@ -33,11 +27,15 @@ class FakeFeederDevice : FeederDevice {
     }
 
     override suspend fun consultarEstado(): EstadoDispositivo {
-        delay(500)
         return EstadoDispositivo(
             nivelPorcentaje = nivelDeposito,
             estaLleno = nivelDeposito > 10,
             mensaje = if (nivelDeposito > 10) "OK" else "VACIO"
         )
+    }
+
+    // NUEVO MÉTODO PARA REINICIAR EL DEPÓSITO
+    fun reiniciarDeposito() {
+        nivelDeposito = 100
     }
 }

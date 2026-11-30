@@ -44,4 +44,16 @@ class PetRepository(
     }
 
     suspend fun obtenerEstadoDispositivo() = feederDevice.consultarEstado()
+
+    suspend fun reiniciarDeposito() {
+        // Verificamos si el dispositivo es nuestro mock para poder reiniciarlo
+        if (feederDevice is com.example.smartpetfeed.data.mock.FakeFeederDevice) {
+            feederDevice.reiniciarDeposito()
+        }
+    }
+
+    // NUEVA FUNCIÓN AGREGADA AQUÍ
+    suspend fun borrarTodoElHistorial() {
+        historialDao.borrarTodoElHistorial()
+    }
 }

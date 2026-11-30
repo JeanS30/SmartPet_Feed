@@ -6,8 +6,10 @@ import com.example.smartpetfeed.data.local.HorarioEntity
 import com.example.smartpetfeed.data.repository.PetRepository
 import com.example.smartpetfeed.domain.EstadoDispositivo
 import com.example.smartpetfeed.domain.ResultadoDispensar
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.launch
+import java.util.Calendar
 
 class PetViewModel(private val repository: PetRepository) : ViewModel() {
 
@@ -29,6 +31,47 @@ class PetViewModel(private val repository: PetRepository) : ViewModel() {
 
     init {
         actualizarEstadoDispositivo()
+
+        // RELOJ INTERNO: Revisa la hora cada 15 segundos para ejecución automática
+        viewModelScope.launch {
+            while (true) {
+                delay(15000) // Espera 15 segundos
+                val ahora = Calendar.getInstance()
+                val horaActual = ahora.get(Calendar.HOUR_OF_DAY)
+                val minutoActual = ahora.get(Calendar.MINUTE)
+
+                // Revisa si hay un horario activo que coincida con la hora actual
+                horarios.value.forEach { horario ->
+                    if (horario.activo && horario.hora == horaActual && horario.minuto == minutoActual) {
+                        // Verifica que no se haya ejecutado en los últimos 5 minutos para evitar duplicados
+                        val diferenciaMinutos = (System.currentTimeMillis() - horario.ultimaEjecucion) / (1000 * 60)
+                        if (diferenciaMinutos > 5) {
+                            // ¡Es hora! Ejecutamos la dispensación
+                            dispensarProgramado(horario.gramos)
+
+                            // Marcamos la última ejecución en la base de datos para evitar duplicados
+                            viewModelScope.launch {
+                                repository.actualizarHorario(horario.copy(ultimaEjecucion = System.currentTimeMillis()))
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    private fun dispensarProgramado(gramos: Int) {
+        viewModelScope.launch {
+            when (val resultado = repository.dispensarComida(gramos, "PROGRAMADA")) {
+                is ResultadoDispensar.Exitoso -> {
+                    _uiMessage.emit("¡Horario automático! Se sirvieron ${gramos}g.")
+                    actualizarEstadoDispositivo()
+                }
+                is ResultadoDispensar.Error -> {
+                    _uiMessage.emit("Fallo comida automática: ${resultado.mensaje}")
+                }
+            }
+        }
     }
 
     fun actualizarEstadoDispositivo() {
@@ -74,6 +117,49 @@ class PetViewModel(private val repository: PetRepository) : ViewModel() {
     fun toggleHorario(horario: HorarioEntity) {
         viewModelScope.launch {
             repository.actualizarHorario(horario.copy(activo = !horario.activo))
+        }
+    }
+
+    // NUEVO MÉTODO: Reiniciar comida
+    fun reiniciarComida() {
+        viewModelScope.launch {
+            repository.reiniciarDeposito()
+            _uiMessage.emit("Depósito rellenado al 100%")
+            actualizarEstadoDispositivo()
+        }
+    }
+
+    // NUEVO MÉTODO: Simular hora de comida
+    fun simularHoraComida() {
+        viewModelScope.launch {
+            _isLoading.value = true
+            when (val resultado = repository.dispensarComida(30, "PROGRAMADA")) {
+                is ResultadoDispensar.Exitoso -> {
+                    _uiMessage.emit("Simulación automática: ${resultado.gramos}g dispensados.")
+                    actualizarEstadoDispositivo()
+                }
+                is ResultadoDispensar.Error -> {
+                    _uiMessage.emit("Error simulación: ${resultado.mensaje}")
+                    actualizarEstadoDispositivo()
+                }
+            }
+            _isLoading.value = false
+        }
+    }
+
+    // NUEVO: Borrar horario
+    fun eliminarHorario(horario: HorarioEntity) {
+        viewModelScope.launch {
+            repository.eliminarHorario(horario)
+            _uiMessage.emit("Horario eliminado.")
+        }
+    }
+
+    // NUEVO: Borrar historial
+    fun borrarHistorial() {
+        viewModelScope.launch {
+            repository.borrarTodoElHistorial()
+            _uiMessage.emit("Historial borrado correctamente.")
         }
     }
 }

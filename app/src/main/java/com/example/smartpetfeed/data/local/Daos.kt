@@ -15,7 +15,7 @@ interface HorarioDao {
     suspend fun updateHorario(horario: HorarioEntity)
 
     @Delete
-    suspend fun deleteHorario(horario: HorarioEntity)
+    suspend fun deleteHorario(horario: HorarioEntity) // Ya lo teníamos, lo usaremos ahora
 
     @Query("SELECT * FROM horarios WHERE hora = :hora AND minuto = :minuto")
     suspend fun getHorarioPorHora(hora: Int, minuto: Int): HorarioEntity?
@@ -31,4 +31,8 @@ interface HistorialDao {
 
     @Insert
     suspend fun insertHistorial(historial: HistorialEntity)
+
+    // NUEVO: Función para borrar todo el historial
+    @Query("DELETE FROM historial")
+    suspend fun borrarTodoElHistorial()
 }
